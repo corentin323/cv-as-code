@@ -30,7 +30,10 @@ $(PDF_OUT): $(SRC) $(TEMPLATE) $(CSS) | output
 		--from=markdown \
 		--to=html5 \
 		--standalone \
+		--metadata title="CV" \
 		--output=$(HTML_TMP)
+	@echo "→ Copie du CSS dans output/..."
+	cp $(CSS) output/$(CSS)
 	@echo "→ Rendu HTML → PDF via WeasyPrint..."
 	$(WEASY) $(HTML_TMP) $(PDF_OUT)
 	@echo "✓ PDF généré : $(PDF_OUT)"
