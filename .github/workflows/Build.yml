@@ -30,9 +30,13 @@ jobs:
             libffi-dev \
             fonts-dejavu-core
 
-      - name: Install WeasyPrint
-        run: pip install weasyprint==61.2
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
+      - name: Install WeasyPrint
+        run: pip install weasyprint==60.2
       - name: Build PDF
         run: make build
 
