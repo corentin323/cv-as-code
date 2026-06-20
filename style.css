@@ -1,0 +1,173 @@
+/* ============================================================
+   CV as Code — Feuille de style print
+   Compatible WeasyPrint · Aucun style inline dans le HTML
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. Variables globales (DRY)
+   ---------------------------------------------------------- */
+:root {
+  --primary-color:    #1a2e4a;   /* Bleu marine profond          */
+  --accent-color:     #2e6da4;   /* Bleu accent pour les titres  */
+  --text-color:       #2c2c2c;   /* Texte principal               */
+  --muted-color:      #6b7280;   /* Texte secondaire / dates      */
+  --border-color:     #d1d5db;   /* Séparateurs horizontaux       */
+  --bg-header:        #f0f4f8;   /* Fond du bloc en-tête          */
+
+  --font-main:        "DejaVu Sans", Arial, sans-serif;
+  --font-size-base:   10pt;
+  --font-size-h1:     20pt;
+  --font-size-h2:     12pt;
+  --font-size-h3:     10.5pt;
+  --font-size-small:  8.5pt;
+
+  --spacing-section:  14pt;
+  --spacing-item:     6pt;
+  --page-margin:      18mm;
+}
+
+/* ----------------------------------------------------------
+   2. Règles @page (spécifique WeasyPrint / impression)
+   ---------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: var(--page-margin);
+
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: var(--font-main);
+    font-size: var(--font-size-small);
+    color: var(--muted-color);
+  }
+}
+
+/* Évite les sauts de page orphelins dans les blocs métier */
+h2, h3 {
+  page-break-after: avoid;
+}
+
+.cv-section {
+  page-break-inside: avoid;
+}
+
+/* ----------------------------------------------------------
+   3. Reset & base
+   ---------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:  var(--font-main);
+  font-size:    var(--font-size-base);
+  color:        var(--text-color);
+  line-height:  1.45;
+  background:   white;
+}
+
+/* ----------------------------------------------------------
+   4. Mise en page du wrapper principal
+   ---------------------------------------------------------- */
+.cv-wrapper {
+  width: 100%;
+}
+
+/* ----------------------------------------------------------
+   5. En-tête (h1 + premier paragraphe)
+   ---------------------------------------------------------- */
+h1 {
+  font-size:   var(--font-size-h1);
+  color:       var(--primary-color);
+  font-weight: 700;
+  letter-spacing: 0.5pt;
+  margin-bottom: 4pt;
+}
+
+/* Le paragraphe immédiatement après h1 = bloc contact/titre */
+h1 + p {
+  font-size:  var(--font-size-small);
+  color:      var(--muted-color);
+  margin-bottom: var(--spacing-item);
+}
+
+h1 + p a {
+  color:           var(--accent-color);
+  text-decoration: none;
+}
+
+/* Ligne de séparation après l'en-tête (<hr>) */
+hr {
+  border: none;
+  border-top: 1.5pt solid var(--primary-color);
+  margin: var(--spacing-item) 0 var(--spacing-section) 0;
+}
+
+/* ----------------------------------------------------------
+   6. Sections (h2)
+   ---------------------------------------------------------- */
+h2 {
+  font-size:      var(--font-size-h2);
+  color:          var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 1pt;
+  font-weight:    700;
+  border-bottom:  1pt solid var(--border-color);
+  padding-bottom: 3pt;
+  margin-top:     var(--spacing-section);
+  margin-bottom:  var(--spacing-item);
+}
+
+/* ----------------------------------------------------------
+   7. Sous-sections / postes (h3)
+   ---------------------------------------------------------- */
+h3 {
+  font-size:    var(--font-size-h3);
+  color:        var(--accent-color);
+  font-weight:  600;
+  margin-top:   var(--spacing-item);
+  margin-bottom: 2pt;
+}
+
+/* ----------------------------------------------------------
+   8. Paragraphes & texte courant
+   ---------------------------------------------------------- */
+p {
+  margin-bottom: var(--spacing-item);
+}
+
+/* Dates en italique (em) */
+em {
+  color:      var(--muted-color);
+  font-style: italic;
+  font-size:  var(--font-size-small);
+}
+
+/* Mots-clés en gras */
+strong {
+  color:       var(--primary-color);
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   9. Listes à puces
+   ---------------------------------------------------------- */
+ul {
+  list-style:   disc;
+  padding-left: 14pt;
+  margin-bottom: var(--spacing-item);
+}
+
+li {
+  margin-bottom: 2pt;
+  line-height: 1.4;
+}
+
+/* ----------------------------------------------------------
+   10. Liens
+   ---------------------------------------------------------- */
+a {
+  color:           var(--accent-color);
+  text-decoration: none;
+}

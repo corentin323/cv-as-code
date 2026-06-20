@@ -1,0 +1,26 @@
+# ============================================================
+# CV as Code — .gitignore
+# ============================================================
+
+# Dossier de sortie (généré par make build / Docker / CI)
+output/
+
+# Fichier HTML intermédiaire
+*.html.tmp
+
+# Environnements Python locaux
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# macOS
+.DS_Store
+
+# JetBrains / VSCode
+.idea/
+.vscode/
+
+# Logs
+*.log
