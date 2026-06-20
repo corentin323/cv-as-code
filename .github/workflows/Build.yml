@@ -36,7 +36,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install WeasyPrint
-        run: pip install weasyprint==60.2
+        run: pip install weasyprint==52.5 pydyf==0.1.2
       - name: Build PDF
         run: make build
 
